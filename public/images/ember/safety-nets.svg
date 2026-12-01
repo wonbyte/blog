@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <style>
+      .t{fill:#fff;font-size:18px;font-weight:700}.s{fill:#abb2bf;font-size:14px}.h{fill:#fff;font-size:14px}.l{fill:#e5b567;font-size:13px;font-weight:600}
+      .w{stroke:#abb2bf;stroke-width:2;fill:none;marker-end:url(#a)}.bx{fill:#282c34;stroke:#56b6c2;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1200" height="520" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" class="t" font-size="22">Two safety nets</text>
+
+  <rect x="40" y="76" width="540" height="410" rx="14" fill="none" stroke="#3e4451" stroke-width="2"/>
+  <text x="64" y="112" class="t">1. A ceiling on the bill</text>
+  <text x="64" y="136" class="s">The Coordinator hands out a fixed number of slots.</text>
+  <g fill="#98c379">
+    <rect x="64" y="166" width="52" height="52" rx="8"/><rect x="126" y="166" width="52" height="52" rx="8"/><rect x="188" y="166" width="52" height="52" rx="8"/><rect x="250" y="166" width="52" height="52" rx="8"/>
+    <rect x="312" y="166" width="52" height="52" rx="8"/><rect x="374" y="166" width="52" height="52" rx="8"/><rect x="436" y="166" width="52" height="52" rx="8"/><rect x="498" y="166" width="52" height="52" rx="8"/>
+  </g>
+  <text x="307" y="244" class="s" text-anchor="middle">running: every slot taken</text>
+  <path class="w" d="M307 330V262"/><text x="322" y="292" class="l">next in line starts</text><text x="322" y="310" class="l">the moment one frees up</text>
+  <g fill="#282c34" stroke="#e6732e" stroke-width="2">
+    <rect x="64" y="344" width="120" height="50" rx="8"/><rect x="198" y="344" width="120" height="50" rx="8"/><rect x="332" y="344" width="120" height="50" rx="8"/>
+  </g>
+  <text x="124" y="374" class="h" text-anchor="middle">job 9</text><text x="258" y="374" class="h" text-anchor="middle">job 10</text><text x="392" y="374" class="h" text-anchor="middle">job 11</text>
+  <text x="64" y="424" class="s">waiting: first come, first served</text>
+  <text x="64" y="462" class="s">A 500-job matrix still costs at most "limit x machine size" per hour.</text>
+
+  <rect x="620" y="76" width="540" height="410" rx="14" fill="none" stroke="#3e4451" stroke-width="2"/>
+  <text x="644" y="112" class="t">2. A sweep for lost webhooks</text>
+  <text x="644" y="136" class="s">GitHub sends each webhook once. Sometimes once is zero.</text>
+  <rect x="700" y="166" width="380" height="50" rx="10" class="bx"/><text x="890" y="197" class="h" text-anchor="middle">every 5 minutes, ask GitHub: what is queued?</text>
+  <path class="w" d="M890 216V246"/>
+  <rect x="700" y="248" width="380" height="50" rx="10" class="bx"/><text x="890" y="279" class="h" text-anchor="middle">is it ours, and older than 2 minutes?</text>
+  <path class="w" d="M890 298V328"/>
+  <rect x="700" y="330" width="380" height="50" rx="10" class="bx"/><text x="890" y="361" class="h" text-anchor="middle">does it already have a runner?</text>
+  <path class="w" d="M890 380V410"/><text x="904" y="402" class="l">no</text>
+  <rect x="700" y="412" width="380" height="50" rx="10" fill="#282c34" stroke="#98c379" stroke-width="2"/><text x="890" y="443" class="h" text-anchor="middle">launch one (safe to repeat)</text>
+</svg>

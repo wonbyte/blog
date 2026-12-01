@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string
+  url: string
+  date: string
+  readingTime?: string
+}
+
+const { title, url, date, readingTime } = Astro.props
+---
+
+<article class="flex justify-between gap-x-3 py-2 px-2">
+  <a class="flex-1 truncate" href={url}>
+    {title}
+  </a>
+  <div class="flex gap-3 shrink-0 text-sm text-muted">
+    {readingTime && <span>{readingTime}</span>}
+    <time>{date}</time>
+  </div>
+</article>

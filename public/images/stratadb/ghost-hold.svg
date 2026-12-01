@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="610" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" fill="#ffffff" font-size="22" font-weight="700">The bug that would have destroyed $40</text>
+  <text x="40" y="70" fill="#abb2bf" font-size="14">Two-phase commit was correct. Reusing a transfer id after an abort was not.</text>
+  <text x="40" y="112" font-size="18" fill="#e6732e" text-anchor="start" font-weight="700">1</text>
+  <rect x="70" y="90" width="330" height="90" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="235" y="122" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">attempt 1: alice -&gt; ghost, 40</text>
+  <text x="235" y="146" font-size="14" fill="#abb2bf" text-anchor="middle">ghost does not exist: aborted</text>
+  <text x="40" y="232" font-size="18" fill="#e6732e" text-anchor="start" font-weight="700">2</text>
+  <rect x="70" y="210" width="330" height="90" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="235" y="242" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">a slow prepare from attempt 1</text>
+  <text x="235" y="266" font-size="14" fill="#abb2bf" text-anchor="middle">lands late: hold -40 on alice</text>
+  <text x="40" y="352" font-size="18" fill="#e6732e" text-anchor="start" font-weight="700">3</text>
+  <rect x="70" y="330" width="330" height="90" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="235" y="362" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">id t-1 reused: bank -&gt; bob, 25</text>
+  <text x="235" y="386" font-size="14" fill="#abb2bf" text-anchor="middle">attempt 2 decides: commit</text>
+  <text x="40" y="472" font-size="18" fill="#e6732e" text-anchor="start" font-weight="700">4</text>
+  <rect x="70" y="450" width="330" height="90" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="235" y="482" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">later, alice&#x27;s shard asks:</text>
+  <text x="235" y="506" font-size="14" fill="#abb2bf" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">&quot;is transfer t-1 committed?&quot;</text>
+  <polyline points="235,182 235,208" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="235,302 235,328" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="235,422 235,448" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="470" y="110" width="330" height="330" rx="12" fill="#282c34" stroke="#e06c75" stroke-width="2"/>
+  <text x="635" y="150" font-size="20" fill="#e06c75" text-anchor="middle" font-weight="700">Before the fix</text>
+  <text x="635" y="195" font-size="14" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">coordinator: &quot;t-1? committing.&quot;</text>
+  <text x="635" y="235" font-size="14" fill="#abb2bf" text-anchor="middle">alice&#x27;s shard commits the hold</text>
+  <text x="635" y="290" font-size="26" fill="#e06c75" text-anchor="middle" font-weight="700">alice: 100 -&gt; 60</text>
+  <text x="635" y="330" font-size="14" fill="#abb2bf" text-anchor="middle">a debit nobody decided,</text>
+  <text x="635" y="352" font-size="14" fill="#abb2bf" text-anchor="middle">with no credit anywhere.</text>
+  <text x="635" y="400" font-size="16" fill="#e06c75" text-anchor="middle" font-weight="700">Money destroyed.</text>
+  <rect x="830" y="110" width="330" height="330" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="995" y="150" font-size="20" fill="#98c379" text-anchor="middle" font-weight="700">After the fix</text>
+  <text x="995" y="195" font-size="14" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">the hold carries attempt = 1</text>
+  <text x="995" y="235" font-size="14" fill="#abb2bf" text-anchor="middle">attempt 2 != attempt 1: abort</text>
+  <text x="995" y="290" font-size="26" fill="#98c379" text-anchor="middle" font-weight="700">alice: 100 -&gt; 100</text>
+  <text x="995" y="330" font-size="14" fill="#abb2bf" text-anchor="middle">a leg commits only if counterparty,</text>
+  <text x="995" y="352" font-size="14" fill="#abb2bf" text-anchor="middle">amount AND attempt all match.</text>
+  <text x="995" y="400" font-size="16" fill="#98c379" text-anchor="middle" font-weight="700">Money conserved.</text>
+  <polyline points="402,495 440,495 440,275 468,275" fill="none" stroke="#e06c75" stroke-width="2" marker-end="url(#ar)"/>
+  <polyline points="402,505 815,505 815,442" fill="none" stroke="#98c379" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="780" y="575" font-size="14" fill="#e5b567" text-anchor="middle" font-weight="600">Every test passed. An independent code review found it. The new regression test fails without the fix.</text>
+</svg>

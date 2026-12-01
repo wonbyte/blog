@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <style>
+      .t{fill:#fff;font-size:18px;font-weight:700}.s{fill:#abb2bf;font-size:14px}.l{fill:#e5b567;font-size:13px;font-weight:600}
+      .w{stroke:#abb2bf;stroke-width:2;fill:none;marker-end:url(#a)}.st{fill:#282c34;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1200" height="560" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" class="t" font-size="22">The Runner object's state machine</text>
+  <text x="40" y="70" class="s">Every arrow is driven by a durable alarm, so a crash or a deploy mid-job resumes where it left off.</text>
+
+  <rect x="40" y="220" width="170" height="80" rx="40" class="st" stroke="#6cb8e6"/><text x="125" y="257" class="t" text-anchor="middle">Queued</text><text x="125" y="278" class="s" text-anchor="middle">saved first</text>
+  <rect x="270" y="220" width="190" height="80" rx="40" class="st" stroke="#e6732e"/><text x="365" y="257" class="t" text-anchor="middle">Waiting</text><text x="365" y="278" class="s" text-anchor="middle">for a slot</text>
+  <rect x="520" y="220" width="190" height="80" rx="40" class="st" stroke="#e5b567"/><text x="615" y="257" class="t" text-anchor="middle">Provisioning</text><text x="615" y="278" class="s" text-anchor="middle">register + start</text>
+  <rect x="770" y="220" width="170" height="80" rx="40" class="st" stroke="#98c379"/><text x="855" y="257" class="t" text-anchor="middle">Running</text><text x="855" y="278" class="s" text-anchor="middle">checked each minute</text>
+  <rect x="1000" y="220" width="160" height="80" rx="40" class="st" stroke="#56b6c2"/><text x="1080" y="257" class="t" text-anchor="middle">Finished</text><text x="1080" y="278" class="s" text-anchor="middle">24h tombstone</text>
+
+  <path class="w" d="M210 260H268"/><path class="w" d="M460 260H518"/><path class="w" d="M710 260H768"/><path class="w" d="M940 260H998"/>
+  <text x="489" y="248" class="l" text-anchor="middle">slot</text>
+  <text x="739" y="248" class="l" text-anchor="middle">started</text>
+  <text x="969" y="248" class="l" text-anchor="middle">exit</text>
+
+  <path class="w" d="M580 220C570 150 660 150 650 218"/><text x="615" y="150" class="l" text-anchor="middle">retry up to 5 times</text><text x="615" y="130" class="s" text-anchor="middle">10s, 20s, 40s, 80s, 160s</text>
+  <path class="w" d="M855 300C835 380 660 380 628 302"/><text x="742" y="392" class="l" text-anchor="middle">container died before running a job</text>
+  <path class="w" d="M365 300C365 470 1060 470 1070 302"/><text x="700" y="462" class="l" text-anchor="middle">cancelled, or no slot within 6 hours</text>
+
+  <text x="1080" y="140" class="s" text-anchor="middle">Outcomes</text>
+  <text x="1080" y="162" class="l" text-anchor="middle">completed · idle</text>
+  <text x="1080" y="182" class="l" text-anchor="middle">timeout · gave_up</text>
+  <text x="40" y="528" class="s">The tombstone means a repeated or late webhook for the same job is ignored instead of starting a machine nobody needs.</text>
+</svg>

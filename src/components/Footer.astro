@@ -1,0 +1,19 @@
+---
+import { siteConfig } from '../config'
+
+const year = new Date().getFullYear()
+---
+
+<footer class="py-8 text-center text-sm text-muted">
+  <div class="flex items-center justify-center gap-4">
+    <a href="/rss.xml" class="no-underline">
+      RSS
+    </a>
+    <span>·</span>
+    <span>
+      © {year} {siteConfig.author}
+    </span>
+    <span>·</span>
+    <span>Built with Astro</span>
+  </div>
+</footer>

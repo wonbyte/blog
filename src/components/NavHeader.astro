@@ -1,0 +1,32 @@
+---
+import ThemeToggle from './ThemeToggle.astro'
+import { navLinks } from '../config'
+
+const pathname = Astro.url.pathname
+function isActive(url: string) {
+  if (url === pathname) return true
+  if (url !== '/' && pathname.startsWith(url)) return true
+  return false
+}
+---
+
+<header class="flex h-[100px] items-center justify-center min-[1500px]:h-[120px]">
+  <nav class="px-3">
+    <ul class="relative flex w-full items-center justify-center gap-10 rounded-full bg-white/95 px-6 py-3 shadow-md dark:bg-surface-dark/95 max-[768px]:gap-5 max-[768px]:px-4">
+      {navLinks.map(({ url, label }) => {
+        const cls =
+          'whitespace-nowrap text-sm' + (isActive(url) ? ' text-gray-400 grayscale-[0.5]' : '')
+        return (
+          <li>
+            <a href={url} class={cls}>
+              {label}
+            </a>
+          </li>
+        )
+      })}
+      <li class="flex items-center">
+        <ThemeToggle />
+      </li>
+    </ul>
+  </nav>
+</header>

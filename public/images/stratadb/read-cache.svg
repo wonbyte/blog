@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="630" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" fill="#ffffff" font-size="22" font-weight="700">The cached read path that is never stale by accident</text>
+  <text x="40" y="70" fill="#abb2bf" font-size="14">Cache immutable versions, confirm the version with the shard, and only skip that check when the client asks.</text>
+  <rect x="40" y="260" width="170" height="70" rx="12" fill="#282c34" stroke="#56b6c2" stroke-width="2"/>
+  <text x="125.0" y="300.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">GET /kv/user:42</text>
+  <rect x="300" y="110" width="260" height="110" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="430.0" y="148.0" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">Default</text>
+  <text x="430.0" y="174.0" font-size="14" fill="#abb2bf" text-anchor="middle">ask the shard for the</text>
+  <text x="430.0" y="196.0" font-size="14" fill="#abb2bf" text-anchor="middle">current version only (cheap)</text>
+  <rect x="300" y="260" width="260" height="110" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="430.0" y="298.0" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">max-stale=30</text>
+  <text x="430.0" y="324.0" font-size="14" fill="#abb2bf" text-anchor="middle">client opted in to</text>
+  <text x="430.0" y="346.0" font-size="14" fill="#abb2bf" text-anchor="middle">bounded staleness</text>
+  <rect x="300" y="410" width="260" height="110" rx="12" fill="#282c34" stroke="#abb2bf" stroke-width="2"/>
+  <text x="430.0" y="448.0" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">?snapshot=n</text>
+  <text x="430.0" y="474.0" font-size="14" fill="#abb2bf" text-anchor="middle">time travel: read</text>
+  <text x="430.0" y="496.0" font-size="14" fill="#abb2bf" text-anchor="middle">the shard directly</text>
+  <polyline points="212,290 250,290 250,165 298,165" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="212,295 298,315" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="212,300 250,300 250,465 298,465" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="640" y="110" width="230" height="110" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="755.0" y="148.0" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="700">hit</text>
+  <text x="755.0" y="174.0" font-size="14" fill="#abb2bf" text-anchor="middle">shard says v7;</text>
+  <text x="755.0" y="196.0" font-size="14" fill="#abb2bf" text-anchor="middle">(user:42, v7) is cached</text>
+  <rect x="900" y="110" width="260" height="110" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="1030.0" y="148.0" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="700">miss</text>
+  <text x="1030.0" y="174.0" font-size="14" fill="#abb2bf" text-anchor="middle">value from the shard,</text>
+  <text x="1030.0" y="196.0" font-size="14" fill="#abb2bf" text-anchor="middle">cached in waitUntil</text>
+  <rect x="640" y="260" width="520" height="110" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="900.0" y="298.0" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="700">stale</text>
+  <text x="900.0" y="324.0" font-size="14" fill="#abb2bf" text-anchor="middle">pointer entry is young enough and at or above</text>
+  <text x="900.0" y="346.0" font-size="14" fill="#abb2bf" text-anchor="middle">x-stratadb-min-snapshot: served without asking the shard</text>
+  <rect x="640" y="410" width="520" height="110" rx="12" fill="#282c34" stroke="#abb2bf" stroke-width="2"/>
+  <text x="900.0" y="459.0" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="700">bypass</text>
+  <text x="900.0" y="485.0" font-size="14" fill="#abb2bf" text-anchor="middle">snapshot reads and the cache kill switch skip the cache entirely</text>
+  <polyline points="562,150 638,150" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="562,185 600,185 600,236 1030,236 1030,222" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="820" y="252" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">not cached</text>
+  <polyline points="562,315 638,315" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="562,465 638,465" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="600" y="572" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600">(key, version) never changes meaning, so a cached entry is never wrong. At worst it is not the newest.</text>
+  <text x="600" y="596" font-size="14" fill="#e5b567" text-anchor="middle" font-weight="600">No invalidation. Every response says which path it took in x-stratadb-cache.</text>
+</svg>

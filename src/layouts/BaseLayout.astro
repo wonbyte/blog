@@ -1,0 +1,64 @@
+---
+import '../styles/global.css'
+import { ClientRouter } from 'astro:transitions'
+import Footer from '../components/Footer.astro'
+import BackToTop from '../components/BackToTop.astro'
+import OgMeta from '../components/OgMeta.astro'
+
+interface Props {
+  title: string
+  description?: string
+  // Path of this page's link-preview image; the site default is used if unset.
+  image?: string
+}
+
+const { title, description = 'Byte Sized -- short notes on software', image } = Astro.props
+// Pages are built as files such as /tags.html but served at /tags, so strip
+// the extension (and a trailing /index) to get the address visitors use.
+const canonicalPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/')
+const canonicalURL = new URL(canonicalPath, Astro.site)
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <OgMeta image={image} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <ClientRouter />
+  </head>
+  <body class="bg-surface-light text-text-light dark:bg-surface-dark dark:text-text-dark">
+    <slot />
+    <BackToTop />
+    <Footer />
+  </body>
+</html>
+
+<script is:inline>
+  ;(function () {
+    const theme =
+      localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    if (theme === 'dark') document.documentElement.classList.add('dark')
+    localStorage.setItem('theme', theme)
+  })()
+</script>

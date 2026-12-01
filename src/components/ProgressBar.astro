@@ -1,0 +1,20 @@
+<div
+  id="progressBar"
+  class="fixed top-0 left-0 z-50 h-[3px] bg-[#e6732e] transition-none"
+  style="width: 0%"
+></div>
+
+<script is:inline>
+  function initProgress() {
+    var bar = document.getElementById('progressBar')
+    if (!bar) return
+
+    window.addEventListener('scroll', function () {
+      var total = document.documentElement.scrollHeight - window.innerHeight
+      var pct = total > 0 ? (window.scrollY / total) * 100 : 0
+      bar.style.width = pct + '%'
+    })
+  }
+  initProgress()
+  document.addEventListener('astro:after-swap', initProgress)
+</script>

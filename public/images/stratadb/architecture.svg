@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="660" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" fill="#ffffff" font-size="22" font-weight="700">stratadb architecture</text>
+  <text x="40" y="70" fill="#abb2bf" font-size="14">A stateless Worker in front, SQLite Durable Objects behind it, R2 underneath. No servers anywhere.</text>
+  <rect x="40" y="290" width="150" height="90" rx="12" fill="#282c34" stroke="#abb2bf" stroke-width="2"/>
+  <text x="115.0" y="318.0" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">Client</text>
+  <text x="115.0" y="344.0" font-size="14" fill="#abb2bf" text-anchor="middle">curl, an app,</text>
+  <text x="115.0" y="366.0" font-size="14" fill="#abb2bf" text-anchor="middle">anything HTTPS</text>
+  <rect x="230" y="100" width="330" height="520" rx="16" fill="none" stroke="#e6732e" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="248" y="128" font-size="14" fill="#e6732e" text-anchor="start" font-weight="700">EVERY CLOUDFLARE LOCATION</text>
+  <rect x="260" y="270" width="270" height="130" rx="12" fill="#282c34" stroke="#56b6c2" stroke-width="2"/>
+  <text x="395.0" y="307.0" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="700">Worker</text>
+  <text x="395.0" y="333.0" font-size="14" fill="#abb2bf" text-anchor="middle">bearer token + rate limit</text>
+  <text x="395.0" y="355.0" font-size="14" fill="#abb2bf" text-anchor="middle">hash key -&gt; slot -&gt; shard</text>
+  <text x="395.0" y="377.0" font-size="14" fill="#abb2bf" text-anchor="middle">cached reads</text>
+  <rect x="260" y="150" width="270" height="80" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="395.0" y="184.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">Workers KV</text>
+  <text x="395.0" y="210.0" font-size="14" fill="#abb2bf" text-anchor="middle">shard map hint, runtime config</text>
+  <rect x="260" y="440" width="270" height="80" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="395.0" y="474.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">Cache API</text>
+  <text x="395.0" y="500.0" font-size="14" fill="#abb2bf" text-anchor="middle">immutable (key, version) values</text>
+  <rect x="610" y="100" width="550" height="380" rx="16" fill="none" stroke="#e5b567" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="628" y="128" font-size="14" fill="#e5b567" text-anchor="start" font-weight="700">DURABLE OBJECTS (SQLITE)</text>
+  <rect x="640" y="150" width="230" height="110" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="755.0" y="188.0" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="700">Directory</text>
+  <text x="755.0" y="214.0" font-size="14" fill="#abb2bf" text-anchor="middle">the real shard map</text>
+  <text x="755.0" y="236.0" font-size="14" fill="#abb2bf" text-anchor="middle">moves slots around</text>
+  <rect x="640" y="320" width="230" height="120" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="755.0" y="363.0" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="700">Coordinator</text>
+  <text x="755.0" y="389.0" font-size="14" fill="#abb2bf" text-anchor="middle">one per cross-shard</text>
+  <text x="755.0" y="411.0" font-size="14" fill="#abb2bf" text-anchor="middle">transfer, runs 2PC</text>
+  <rect x="920" y="150" width="200" height="250" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <rect x="930" y="160" width="200" height="250" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <rect x="940" y="170" width="200" height="250" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <rect x="950" y="180" width="200" height="250" rx="12" fill="#282c34" stroke="#c678dd" stroke-width="2"/>
+  <text x="1050" y="205" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="700">Shards</text>
+  <text x="1050" y="240" font-size="14" fill="#abb2bf" text-anchor="middle">0 .. N, each owns slots</text>
+  <text x="1050" y="264" font-size="14" fill="#abb2bf" text-anchor="middle">versioned key-value</text>
+  <text x="1050" y="288" font-size="14" fill="#abb2bf" text-anchor="middle">ledger + 2PC holds</text>
+  <text x="1050" y="312" font-size="14" fill="#abb2bf" text-anchor="middle">slot ownership</text>
+  <text x="1050" y="336" font-size="14" fill="#abb2bf" text-anchor="middle">change log (triggers)</text>
+  <rect x="610" y="520" width="550" height="100" rx="16" fill="none" stroke="#98c379" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="628" y="543" font-size="14" fill="#98c379" text-anchor="start" font-weight="700">STORAGE AND TELEMETRY</text>
+  <rect x="640" y="558" width="250" height="50" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="765" y="588" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">R2: change log + snapshots</text>
+  <rect x="910" y="558" width="230" height="50" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="1025" y="588" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">Analytics Engine: metrics</text>
+  <polyline points="190,335 258,335" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="395,268 395,232" fill="none" stroke="#abb2bf" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="420" y="255" font-size="13" fill="#e5b567" text-anchor="start" font-weight="600">hint</text>
+  <polyline points="395,402 395,438" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="532,300 598,300 598,205 638,205" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="606" y="290" font-size="13" fill="#e5b567" text-anchor="start" font-weight="600">map on a miss</text>
+  <polyline points="532,380 638,380" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="602" y="372" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">transfer</text>
+  <polyline points="532,282 585,282 585,88 1080,88 1080,148" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="960" y="81" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">RPC by slot</text>
+  <polyline points="872,380 918,330" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="872,205 918,205" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="1060,432 1060,470 860,470 860,556" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="960" y="462" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">ship log</text>
+  <polyline points="258,360 245,360 245,640 1025,640 1025,610" fill="none" stroke="#abb2bf" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="700" y="632" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">one data point per request</text>
+</svg>

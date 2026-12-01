@@ -1,0 +1,91 @@
+---
+import NavHeader from '../components/NavHeader.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="Search">
+  <NavHeader />
+  <main class="flex flex-col pb-16" data-pagefind-ignore>
+    <div id="search" class="mt-4 px-2"></div>
+  </main>
+</BaseLayout>
+
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  // 'astro:page-load' fires on a normal page load AND after a client-side
+  // navigation (ClientRouter). 'DOMContentLoaded' only fires on the former,
+  // which left the search box empty when arriving via a nav link.
+  document.addEventListener(
+    'astro:page-load',
+    function () {
+      var el = document.getElementById('search')
+      if (!el || el.childElementCount > 0) return
+      new PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        excerptLength: 50,
+      })
+    },
+    { once: true },
+  )
+</script>
+
+<style is:global>
+  .pagefind-ui {
+    --pagefind-ui-primary: #56b6c2;
+    --pagefind-ui-text: #1f1f1f;
+    --pagefind-ui-background: #fcfcfc;
+    --pagefind-ui-border: #525252;
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 0.5rem;
+    --pagefind-ui-font: inherit;
+  }
+
+  .dark .pagefind-ui {
+    --pagefind-ui-text: #ffffff;
+    --pagefind-ui-background: #1f1f1f;
+    --pagefind-ui-border: #525252;
+  }
+
+  .pagefind-ui__search-input {
+    width: 100% !important;
+    color: var(--pagefind-ui-text) !important;
+    background-color: var(--pagefind-ui-background) !important;
+  }
+
+  .pagefind-ui__search-input:focus {
+    border-color: #56b6c2 !important;
+  }
+
+  .pagefind-ui__result-link {
+    color: #56b6c2 !important;
+  }
+
+  .pagefind-ui__result-excerpt {
+    color: var(--pagefind-ui-text) !important;
+    opacity: 0.7;
+  }
+
+  .pagefind-ui__result-title {
+    font-weight: bold;
+  }
+
+  .pagefind-ui__message {
+    color: var(--pagefind-ui-text);
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .pagefind-ui__button {
+    color: #56b6c2 !important;
+  }
+
+  .pagefind-ui .pagefind-ui__result mark,
+  .pagefind-ui mark {
+    background-color: #56b6c250 !important;
+    color: inherit !important;
+    border-radius: 0.2rem;
+    padding: 0 0.15rem;
+  }
+</style>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <style>
+      .t{fill:#fff;font-size:18px;font-weight:700}.s{fill:#abb2bf;font-size:14px}.m{fill:#e6e6e6;font-size:14px}
+      .n{fill:#e5b567;font-size:13px;font-weight:700}.w{stroke:#abb2bf;stroke-width:2;fill:none;marker-end:url(#a)}
+      .d{stroke:#abb2bf;stroke-width:2;fill:none;stroke-dasharray:6 5;marker-end:url(#a)}.life{stroke:#3e4451;stroke-width:2;stroke-dasharray:4 6}
+      .note{fill:#282c34;stroke:#3e4451}
+    </style>
+  </defs>
+  <rect width="1200" height="760" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" class="t" font-size="22">Life of one job</text>
+  <text x="40" y="70" class="s">From git push to a deleted machine. Solid arrows are requests, dashed are replies or events.</text>
+
+  <rect x="60" y="100" width="180" height="46" rx="10" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/><text x="150" y="129" class="t" text-anchor="middle">GitHub</text>
+  <rect x="340" y="100" width="180" height="46" rx="10" fill="#282c34" stroke="#56b6c2" stroke-width="2"/><text x="430" y="129" class="t" text-anchor="middle">Worker</text>
+  <rect x="630" y="100" width="180" height="46" rx="10" fill="#282c34" stroke="#e5b567" stroke-width="2"/><text x="720" y="129" class="t" text-anchor="middle">Runner object</text>
+  <rect x="930" y="100" width="180" height="46" rx="10" fill="#282c34" stroke="#98c379" stroke-width="2"/><text x="1020" y="129" class="t" text-anchor="middle">Container</text>
+  <path class="life" d="M150 146V730M430 146V730M720 146V730M1020 146V730"/>
+
+  <path class="w" d="M150 195H428"/><text x="165" y="186" class="n">1</text><text x="182" y="186" class="m">POST /webhook  (job queued)</text>
+  <rect x="442" y="212" width="250" height="44" rx="8" class="note"/><text x="454" y="230" class="n">2</text><text x="470" y="230" class="m">check HMAC signature</text><text x="470" y="248" class="s">is runs-on one of ours?</text>
+  <path class="w" d="M430 290H718"/><text x="445" y="281" class="n">3</text><text x="462" y="281" class="m">launch(job)  saved, alarm set</text>
+  <path class="d" d="M430 335H152"/><text x="165" y="326" class="n">4</text><text x="182" y="326" class="m">202 Accepted, in milliseconds</text>
+  <path class="w" d="M720 385H152"/><text x="445" y="376" class="n">5</text><text x="462" y="376" class="m">create a just-in-time runner</text>
+  <path class="w" d="M720 435H1018"/><text x="735" y="426" class="n">6</text><text x="752" y="426" class="m">start(image, size, config)</text>
+  <path class="w" d="M1020 485H152"/><text x="445" y="476" class="n">7</text><text x="462" y="476" class="m">runner connects: "any work for me?"</text>
+  <path class="w" d="M150 535H1018"/><text x="445" y="526" class="n">8</text><text x="462" y="526" class="m">here is job 123</text>
+  <rect x="800" y="552" width="208" height="44" rx="8" class="note"/><text x="812" y="570" class="n">9</text><text x="828" y="570" class="m">run the steps</text><text x="828" y="588" class="s">stream logs to GitHub</text>
+  <path class="d" d="M1020 630H722"/><text x="735" y="621" class="n">10</text><text x="758" y="621" class="m">runner exits after one job</text>
+  <rect x="460" y="652" width="248" height="62" rx="8" class="note"/><text x="472" y="672" class="n">11</text><text x="494" y="672" class="m">remove registration</text><text x="494" y="690" class="s">free the concurrency slot</text><text x="494" y="706" class="s">erase storage</text>
+</svg>

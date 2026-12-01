@@ -1,0 +1,107 @@
+---
+import { render } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import NavHeader from '../../components/NavHeader.astro'
+import CopyCode from '../../components/CopyCode.astro'
+import ProgressBar from '../../components/ProgressBar.astro'
+import SeriesNav from '../../components/SeriesNav.astro'
+import { getAllPosts } from '../../utils/posts'
+import { formatDate } from '../../utils/date'
+import { getReadingTime } from '../../utils/reading-time'
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts()
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      prev: posts[index + 1] ?? null,
+      next: posts[index - 1] ?? null,
+    },
+  }))
+}
+
+const { post, prev, next } = Astro.props
+const { Content } = await render(post)
+
+const title = post.data.title
+const description = post.data.description
+const date = formatDate(post.data.date)
+const updated = post.data.updated ? formatDate(post.data.updated) : null
+const readingTime = getReadingTime(post.body || '')
+const cover = post.data.cover ?? null
+const ogImage = post.data.ogImage
+const tagLinks = post.data.tags.map((tag: string) => ({
+  label: '#' + tag,
+  url: '/tags/' + tag,
+}))
+const prevLink = prev ? { title: prev.data.title, url: '/posts/' + prev.id } : null
+const nextLink = next ? { title: next.data.title, url: '/posts/' + next.id } : null
+
+const seriesData = post.data.series ?? null
+const allPosts = await getAllPosts()
+const seriesPosts = seriesData
+  ? allPosts
+      .filter((p) => p.data.series?.name === seriesData.name)
+      .map((p) => ({
+        title: p.data.title,
+        url: '/posts/' + p.id,
+        order: p.data.series!.order,
+        current: p.id === post.id,
+      }))
+  : []
+---
+
+<BaseLayout title={title} description={description} image={ogImage}>
+  <ProgressBar />
+  <NavHeader />
+  <main class="px-2 pb-16 max-[768px]:px-4">
+    <article>
+      <header class="mb-8">
+        <h1 class="text-2xl font-bold leading-9 text-center">{title}</h1>
+        <div class="mt-3 text-center text-xs text-muted">
+          {tagLinks.map(({ label, url }) => (
+            <a class="mx-1 inline-block no-underline" href={url}>
+              {label}
+            </a>
+          ))}
+          <span class="ml-2 whitespace-nowrap">{readingTime}</span>
+          <span class="ml-2 whitespace-nowrap">{date}</span>
+          {updated && <span class="ml-2 whitespace-nowrap">updated {updated}</span>}
+        </div>
+      </header>
+
+      {cover && <img src={cover} alt={title} class="my-6 w-full rounded-lg" />}
+
+      {seriesData && <SeriesNav name={seriesData.name} posts={seriesPosts} />}
+
+      <div class="prose" data-pagefind-body>
+        <Content />
+      </div>
+    </article>
+
+    <nav class="mt-10 flex justify-between gap-x-8 py-2 text-sm">
+      {prevLink ? (
+        <div class="flex flex-1 flex-col gap-1 truncate text-left">
+          <span class="text-muted">← Prev</span>
+          <a href={prevLink.url} class="truncate">
+            {prevLink.title}
+          </a>
+        </div>
+      ) : (
+        <span class="flex-1" />
+      )}
+      {nextLink ? (
+        <div class="flex flex-1 flex-col gap-1 truncate text-right">
+          <span class="text-muted">Next →</span>
+          <a href={nextLink.url} class="truncate">
+            {nextLink.title}
+          </a>
+        </div>
+      ) : (
+        <span class="flex-1" />
+      )}
+    </nav>
+  </main>
+  <CopyCode />
+</BaseLayout>

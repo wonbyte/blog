@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // The Worker's name in the Cloudflare dashboard.
+  "name": "byte-sized",
+  // Set to the date of the first deploy.
+  "compatibility_date": "2026-11-30",
+  // Keep request logs so they can be searched in the Cloudflare dashboard
+  // (Worker -> Observability). Matches the setting enabled in the dashboard.
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+      "persist": true,
+    },
+  },
+  // Serve the built site. There is no Worker code: assets only.
+  "assets": {
+    "directory": "./dist",
+    // Astro is built with `build.format: 'file'`, so pages are files such
+    // as dist/tags.html. This setting serves them at /tags.
+    "html_handling": "auto-trailing-slash",
+    // Serve dist/404.html, with a 404 status, for unknown URLs.
+    "not_found_handling": "404-page",
+  },
+  // Serves the site at the bare domain. Cloudflare creates the DNS record
+  // and certificate for it; other DNS records (email) are not touched.
+  "routes": [{ "pattern": "wonbyte.dev", "custom_domain": true }],
+}

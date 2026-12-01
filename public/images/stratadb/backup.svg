@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="570" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" fill="#ffffff" font-size="22" font-weight="700">Backups the application cannot forget to write</text>
+  <text x="40" y="70" fill="#abb2bf" font-size="14">SQLite triggers write the change log in the same transaction as the change. R2 keeps the history.</text>
+  <rect x="40" y="100" width="560" height="330" rx="16" fill="none" stroke="#e5b567" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="58" y="128" font-size="14" fill="#e5b567" text-anchor="start" font-weight="700">ONE SHARD DURABLE OBJECT</text>
+  <rect x="70" y="160" width="130" height="60" rx="12" fill="#282c34" stroke="#56b6c2" stroke-width="2"/>
+  <text x="135.0" y="195.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">write</text>
+  <rect x="250" y="150" width="170" height="80" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="335.0" y="184.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">SQLite tx</text>
+  <text x="335.0" y="210.0" font-size="14" fill="#abb2bf" text-anchor="middle">one transaction</text>
+  <rect x="460" y="140" width="120" height="70" rx="12" fill="#282c34" stroke="#abb2bf" stroke-width="2"/>
+  <text x="520.0" y="180.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">tables</text>
+  <rect x="440" y="300" width="140" height="100" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="510.0" y="333.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">changelog</text>
+  <text x="510.0" y="359.0" font-size="14" fill="#abb2bf" text-anchor="middle">LSN 1, 2, 3 ...</text>
+  <text x="510.0" y="381.0" font-size="14" fill="#abb2bf" text-anchor="middle">gap-free</text>
+  <polyline points="202,190 248,190" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="422,180 458,175" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="335,232 335,350 438,350" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="250" y="300" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">trigger, same transaction</text>
+  <text x="250" y="390" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">Nothing changes without being logged.</text>
+  <text x="250" y="410" font-size="13" fill="#abb2bf" text-anchor="middle">A rollback leaves no log record.</text>
+  <rect x="680" y="130" width="230" height="90" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="795.0" y="169.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">R2 log segments</text>
+  <text x="795.0" y="195.0" font-size="14" fill="#abb2bf" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">shards/&lt;s&gt;/log/</text>
+  <rect x="680" y="290" width="230" height="100" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="795.0" y="323.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">R2 snapshots</text>
+  <text x="795.0" y="349.0" font-size="14" fill="#abb2bf" text-anchor="middle">every 50,000 changes</text>
+  <text x="795.0" y="371.0" font-size="14" fill="#abb2bf" text-anchor="middle">while writes continue</text>
+  <polyline points="582,330 630,330 630,175 678,175" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="640" y="248" font-size="13" fill="#e5b567" text-anchor="start" font-weight="600">~1 s after a write</text>
+  <polyline points="582,175 620,175 620,340 678,340" fill="none" stroke="#abb2bf" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <rect x="960" y="180" width="200" height="150" rx="12" fill="#282c34" stroke="#c678dd" stroke-width="2"/>
+  <text x="1060.0" y="216.0" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">restore</text>
+  <text x="1060.0" y="242.0" font-size="14" fill="#abb2bf" text-anchor="middle">into a NEW shard</text>
+  <text x="1060.0" y="264.0" font-size="14" fill="#abb2bf" text-anchor="middle">snapshot + replay</text>
+  <text x="1060.0" y="286.0" font-size="14" fill="#abb2bf" text-anchor="middle">check: no LSN gaps</text>
+  <text x="1060.0" y="308.0" font-size="14" fill="#abb2bf" text-anchor="middle">any LSN or time</text>
+  <polyline points="912,175 935,175 935,240 958,240" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="912,340 935,340 935,270 958,270" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="960" y="380" width="200" height="60" rx="12" fill="#282c34" stroke="#c678dd" stroke-width="2"/>
+  <text x="1060" y="416" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">compare digests</text>
+  <polyline points="1060,332 1060,378" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="600" y="500" font-size="15" fill="#e5b567" text-anchor="middle" font-weight="600">Restores never touch the original. You rebuild a copy, check its digest, then decide.</text>
+  <text x="600" y="526" font-size="14" fill="#abb2bf" text-anchor="middle">Fuzzy snapshots plus full-row log replay make the result exact.</text>
+</svg>

@@ -56,6 +56,13 @@
     opacity: 1;
   }
 
+  /* Touch screens have no hover, so keep the button visible there. */
+  @media (hover: none) {
+    .copy-btn {
+      opacity: 0.8;
+    }
+  }
+
   .code-lang {
     position: absolute;
     top: 0.5rem;

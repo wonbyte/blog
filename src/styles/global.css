@@ -130,7 +130,31 @@ main {
   overflow-x: auto;
 
   @media (max-width: 768px) {
-    max-height: 18rem;
+    /* No inner scroll box on phones: one scroll (the page) is easier. */
+    max-height: none;
+    padding: 2.1rem 0.85rem 0.9rem;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    letter-spacing: 0;
+  }
+}
+
+/* On phones, wrap long lines in real code (json, bash, ts...) so nothing is
+   cut off at the right edge. Plain-text blocks keep their exact layout,
+   because some of them are ASCII diagrams. */
+@media (max-width: 768px) {
+  .prose pre:not([data-language='plaintext']) code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Indent the wrapped part of a long line, so a continuation never looks
+     like a new line of code. */
+  .prose pre:not([data-language='plaintext']) .line {
+    display: inline-block;
+    max-width: 100%;
+    padding-left: 6ch;
+    text-indent: -6ch;
   }
 }
 

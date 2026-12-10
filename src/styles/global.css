@@ -157,3 +157,71 @@ main {
   width: 100%;
   border-radius: 5px;
 }
+
+/* Tables: a normal table on wide screens. On a phone each row becomes a
+   small stacked block (first cell bold, second beside it, the rest below),
+   so nothing is squeezed into narrow columns or hidden off-screen. */
+.prose table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9em;
+}
+
+.prose th,
+.prose td {
+  padding: 0.45rem 0.8rem 0.45rem 0;
+  border-bottom: 1px solid #9e9e9e55;
+  text-align: left;
+  vertical-align: top;
+}
+
+@media (max-width: 768px) {
+  .prose table,
+  .prose tbody,
+  .prose tr {
+    display: block;
+  }
+
+  .prose thead {
+    display: none;
+  }
+
+  .prose tr {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #9e9e9e55;
+  }
+
+  .prose td {
+    display: block;
+    padding: 0.1rem 0;
+    border: none;
+  }
+
+  .prose td:first-child {
+    display: inline;
+    font-weight: 700;
+  }
+
+  .prose td:nth-child(2) {
+    display: inline;
+    opacity: 0.75;
+  }
+
+  .prose td:nth-child(2)::before {
+    content: ' · ';
+  }
+}
+
+/* Diagrams: on a phone, keep SVG diagrams wide enough to read and let the
+   reader scroll them sideways. Tapping still opens the full image. */
+@media (max-width: 768px) {
+  .prose p:has(> a > img[src$='.svg']) {
+    overflow-x: auto;
+  }
+
+  .prose a > img[src$='.svg'] {
+    width: auto;
+    min-width: 760px;
+    max-width: none;
+  }
+}

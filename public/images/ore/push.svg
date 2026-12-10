@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="900" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" font-size="22" fill="#ffffff" text-anchor="start" font-weight="700">What happens when you push</text>
+  <text x="40" y="70" font-size="14" fill="#abb2bf" text-anchor="start" font-weight="400">ore reads only the command list, enforces the rules, and streams the packfile straight through.</text>
+  <rect x="35" y="100" width="190" height="50" rx="12" fill="#282c34" stroke="#abb2bf" stroke-width="2"/>
+  <text x="130" y="131" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">git push</text>
+  <line x1="130" y1="152" x2="130" y2="830" stroke="#3e4451" stroke-width="2" stroke-dasharray="4 6"/>
+  <rect x="285" y="100" width="190" height="50" rx="12" fill="#282c34" stroke="#56b6c2" stroke-width="2"/>
+  <text x="380" y="131" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">ore proxy</text>
+  <line x1="380" y1="152" x2="380" y2="830" stroke="#3e4451" stroke-width="2" stroke-dasharray="4 6"/>
+  <rect x="535" y="100" width="190" height="50" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="630" y="131" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">RepoObject (DO)</text>
+  <line x1="630" y1="152" x2="630" y2="830" stroke="#3e4451" stroke-width="2" stroke-dasharray="4 6"/>
+  <rect x="765" y="100" width="190" height="50" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="860" y="131" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">Artifacts</text>
+  <line x1="860" y1="152" x2="860" y2="830" stroke="#3e4451" stroke-width="2" stroke-dasharray="4 6"/>
+  <rect x="975" y="100" width="190" height="50" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="1070" y="131" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">Queue</text>
+  <line x1="1070" y1="152" x2="1070" y2="830" stroke="#3e4451" stroke-width="2" stroke-dasharray="4 6"/>
+  <polyline points="130,205 372,205" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="255" y="196" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">[commands][flush][packfile...]</text>
+  <text x="255" y="179" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">POST git-receive-pack</text>
+  <rect x="250" y="222" width="260" height="46" rx="8" fill="#3b3324" stroke="#e5b567"/>
+  <text x="380" y="241" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">tee() the body.</text>
+  <text x="380" y="259" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">Read ONLY the command list.</text>
+  <polyline points="380,290 420,290 420,310 388,310" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="432" y="298" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">validate refs + branch rules</text>
+  <rect x="270" y="325" width="430" height="85" rx="8" fill="none" stroke="#e6732e" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="282" y="343" font-size="13" fill="#e6732e" text-anchor="start" font-weight="700">alt</text>
+  <text x="320" y="343" font-size="13" fill="#e5b567" text-anchor="start" font-weight="600">some refs refused</text>
+  <polyline points="380,365 420,365 420,385 388,385" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="432" y="373" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">rewrite the command section,</text>
+  <text x="432" y="390" font-size="13" fill="#ffffff" text-anchor="start" font-weight="600">re-attach the original packfile</text>
+  <polyline points="380,460 622,460" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="505" y="451" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">(protected branch?)</text>
+  <text x="505" y="434" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">token + push lock</text>
+  <polyline points="380,505 852,505" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="620" y="496" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">stream the push</text>
+  <polyline points="860,550 388,550" fill="none" stroke="#98c379" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+  <text x="620" y="541" font-size="13" fill="#98c379" text-anchor="middle" font-weight="600">status report</text>
+  <rect x="270" y="570" width="690" height="110" rx="8" fill="none" stroke="#e6732e" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="282" y="588" font-size="13" fill="#e6732e" text-anchor="start" font-weight="700">opt</text>
+  <text x="320" y="588" font-size="13" fill="#e5b567" text-anchor="start" font-weight="600">protected branch</text>
+  <polyline points="380,625 852,625" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="620" y="616" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">walk parents: is it a fast-forward?</text>
+  <polyline points="380,665 852,665" fill="none" stroke="#e06c75" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="620" y="656" font-size="13" fill="#e06c75" text-anchor="middle" font-weight="600">no? revert with an EMPTY packfile</text>
+  <polyline points="380,720 622,720" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="505" y="711" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">store push events (durable)</text>
+  <polyline points="380,775 138,775" fill="none" stroke="#98c379" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+  <text x="255" y="766" font-size="13" fill="#98c379" text-anchor="middle" font-weight="600">&quot;ok main&quot; / &quot;! [remote rejected] ...&quot;</text>
+  <polyline points="630,815 1062,815" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="850" y="806" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">alarm: deliver in batches, retry until delivered</text>
+  <text x="600" y="870" font-size="14" fill="#e5b567" text-anchor="middle" font-weight="600">Policy costs almost nothing: ore reads the ref updates, never the packfile.</text>
+</svg>

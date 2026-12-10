@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="520" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" font-size="22" fill="#ffffff" text-anchor="start" font-weight="700">ore deploys ore</text>
+  <text x="40" y="70" font-size="14" fill="#abb2bf" text-anchor="start" font-weight="400">GitHub stays canonical. ore tests the commit, deploys itself, and mirrors the result back.</text>
+  <rect x="40" y="120" width="200" height="90" rx="12" fill="#282c34" stroke="#abb2bf" stroke-width="2"/>
+  <text x="140" y="161.5" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">GitHub</text>
+  <text x="140" y="182.5" font-size="13" fill="#abb2bf" text-anchor="middle" font-weight="400">wonbyte/ore (canonical)</text>
+  <rect x="340" y="120" width="200" height="90" rx="12" fill="#282c34" stroke="#56b6c2" stroke-width="2"/>
+  <text x="440" y="161.5" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">ore on ore sync</text>
+  <text x="440" y="182.5" font-size="13" fill="#abb2bf" text-anchor="middle" font-weight="400">a GitHub Action</text>
+  <rect x="640" y="120" width="200" height="90" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="740" y="161" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">ore</text>
+  <text x="740" y="183" font-size="14" fill="#abb2bf" text-anchor="middle" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">greg/ore</text>
+  <rect x="940" y="120" width="200" height="90" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="1040" y="161.5" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">ore-ci</text>
+  <text x="1040" y="182.5" font-size="13" fill="#abb2bf" text-anchor="middle" font-weight="400">install, check, e2e</text>
+  <rect x="940" y="330" width="200" height="90" rx="12" fill="#282c34" stroke="#e06c75" stroke-width="2"/>
+  <text x="1040" y="371.5" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">deploy step</text>
+  <text x="1040" y="392.5" font-size="13" fill="#abb2bf" text-anchor="middle" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">wrangler deploy</text>
+  <rect x="640" y="330" width="200" height="90" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="740" y="371" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">git.wonbyte.dev</text>
+  <text x="740" y="393" font-size="14" fill="#abb2bf" text-anchor="middle" font-weight="400">ore itself</text>
+  <polyline points="242,165 338,165" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="290" y="155" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">push to main</text>
+  <polyline points="542,165 638,165" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="590" y="155" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">git push</text>
+  <polyline points="842,165 938,165" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="890" y="155" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">queue</text>
+  <polyline points="1040,212 1040,328" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1050" y="275" font-size="13" fill="#e5b567" text-anchor="start" font-weight="600">all green</text>
+  <polyline points="938,375 842,375" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="890" y="365" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">deploys</text>
+  <polyline points="780,328 780,212" fill="none" stroke="#98c379" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+  <text x="792" y="275" font-size="13" fill="#98c379" text-anchor="start" font-weight="600">is</text>
+  <polyline points="700,212 700,270 140,270 140,212" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="420" y="262" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">mirror step</text>
+  <text x="40" y="470" font-size="14" fill="#abb2bf" text-anchor="start" font-weight="400">One rule: CI never redeploys the CI Worker that is running it. That one still ships from GitHub.</text>
+</svg>

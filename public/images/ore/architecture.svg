@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="720" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" font-size="22" fill="#ffffff" text-anchor="start" font-weight="700">ore architecture</text>
+  <text x="40" y="70" font-size="14" fill="#abb2bf" text-anchor="start" font-weight="400">A few Workers, one Durable Object per repository, and stratadb for everything that isn&#x27;t git.</text>
+  <rect x="40" y="280" width="150" height="90" rx="12" fill="#282c34" stroke="#abb2bf" stroke-width="2"/>
+  <text x="115" y="321" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">you</text>
+  <text x="115" y="343" font-size="14" fill="#abb2bf" text-anchor="middle" font-weight="400">git, browser, API</text>
+  <rect x="230" y="100" width="370" height="560" rx="16" fill="none" stroke="#e6732e" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="248" y="128" font-size="14" fill="#e6732e" text-anchor="start" font-weight="700">ORE WORKER</text>
+  <text x="248" y="147" font-size="13" fill="#abb2bf" text-anchor="start" font-weight="400">git.wonbyte.dev</text>
+  <rect x="260" y="150" width="320" height="90" rx="12" fill="#282c34" stroke="#56b6c2" stroke-width="2"/>
+  <text x="420" y="191" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">git smart-HTTP proxy</text>
+  <text x="420" y="213" font-size="14" fill="#abb2bf" text-anchor="middle" font-weight="400">auth, branch rules, streaming</text>
+  <rect x="260" y="280" width="320" height="90" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="420" y="321" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">RepoObject</text>
+  <text x="420" y="343" font-size="14" fill="#abb2bf" text-anchor="middle" font-weight="400">one Durable Object per repo</text>
+  <rect x="260" y="410" width="320" height="90" rx="12" fill="#282c34" stroke="#56b6c2" stroke-width="2"/>
+  <text x="420" y="451" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">JSON API + web UI</text>
+  <text x="420" y="473" font-size="14" fill="#abb2bf" text-anchor="middle" font-weight="400">server-rendered, then hydrated</text>
+  <rect x="260" y="550" width="320" height="80" rx="12" fill="#282c34" stroke="#56b6c2" stroke-width="2"/>
+  <text x="420" y="586" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">queue consumer</text>
+  <text x="420" y="608" font-size="14" fill="#abb2bf" text-anchor="middle" font-weight="400">starts one CI run per commit</text>
+  <rect x="700" y="150" width="220" height="90" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="810" y="191" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">Cloudflare Artifacts</text>
+  <text x="810" y="213" font-size="14" fill="#abb2bf" text-anchor="middle" font-weight="400">git objects + refs</text>
+  <rect x="700" y="280" width="220" height="90" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="810" y="321" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">Queue</text>
+  <text x="810" y="343" font-size="14" fill="#abb2bf" text-anchor="middle" font-weight="400">push events</text>
+  <rect x="700" y="410" width="220" height="90" rx="12" fill="#282c34" stroke="#c678dd" stroke-width="2"/>
+  <text x="810" y="451" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">stratadb</text>
+  <text x="810" y="473" font-size="14" fill="#abb2bf" text-anchor="middle" font-weight="400">the catalog</text>
+  <rect x="40" y="530" width="150" height="80" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="115" y="566" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">D1</text>
+  <text x="115" y="588" font-size="14" fill="#abb2bf" text-anchor="middle" font-weight="400">full-text search</text>
+  <rect x="980" y="280" width="160" height="80" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="1060" y="316.5" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">R2</text>
+  <text x="1060" y="337.5" font-size="13" fill="#abb2bf" text-anchor="middle" font-weight="400">LFS, snapshots, logs</text>
+  <rect x="960" y="390" width="200" height="300" rx="16" fill="none" stroke="#e5b567" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="978" y="418" font-size="14" fill="#e5b567" text-anchor="start" font-weight="700">ORE-CI WORKER</text>
+  <text x="978" y="437" font-size="13" fill="#abb2bf" text-anchor="start" font-weight="400">no public route</text>
+  <rect x="980" y="445" width="160" height="90" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="1060" y="476" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">Sandbox</text>
+  <text x="1060" y="497" font-size="13" fill="#abb2bf" text-anchor="middle" font-weight="400">one container</text>
+  <text x="1060" y="518" font-size="13" fill="#abb2bf" text-anchor="middle" font-weight="400">per step</text>
+  <rect x="980" y="585" width="160" height="90" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="1060" y="616" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="700">Workflow</text>
+  <text x="1060" y="637" font-size="13" fill="#abb2bf" text-anchor="middle" font-weight="400">one instance</text>
+  <text x="1060" y="658" font-size="13" fill="#abb2bf" text-anchor="middle" font-weight="400">per commit</text>
+  <polyline points="190,305 205,305 205,195 258,195" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="190,345 215,345 215,455 258,455" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="420,242 420,278" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="430" y="265" font-size="13" fill="#e5b567" text-anchor="start" font-weight="600">token + push lock</text>
+  <polyline points="582,195 698,195" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="650" y="187" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">streamed</text>
+  <polyline points="582,325 698,325" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="642" y="300" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">durable</text>
+  <text x="642" y="317" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">outbox</text>
+  <polyline points="582,445 698,445" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="258,480 115,480 115,528" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="582,575 640,575 640,475 698,475" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="922,325 940,325 940,605 582,605" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="420,632 420,700 1060,700 1060,677" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="740" y="692" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">start run</text>
+  <polyline points="1060,583 1060,537" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="1110,443 1110,362" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="978,470 955,470 955,215 922,215" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="962" y="245" font-size="13" fill="#e5b567" text-anchor="start" font-weight="600">clone</text>
+</svg>

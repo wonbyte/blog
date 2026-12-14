@@ -123,19 +123,11 @@ Every push to `main` runs `.github/workflows/deploy.yml`: install, lint,
 build, `wrangler deploy`. If lint or the build fails, nothing is deployed and
 the live site stays as it was.
 
-The job does not run on GitHub's own machines. It runs on
-[Ember](https://github.com/wonbyte/ember) (`runs-on: ember`): a Worker on our
-Cloudflare account that starts a fresh, throwaway machine for each job. For
-that to work, Ember must be deployed and its GitHub App must be installed on
-this repository. If a run sits at "Queued" and never starts, Ember is the
-place to look (see the Troubleshooting section of its README). To fall back
-to GitHub's machines, change `runs-on: ember` to `runs-on: ubuntu-latest`.
+The job runs on GitHub's own hosted machines (`runs-on: ubuntu-latest`).
 
 Pull requests are checked too. `.github/workflows/ci.yml` runs lint, a
 formatting check and the build on every pull request to `main`, without
-deploying. Pull requests from this repository's own branches run on Ember;
-pull requests from forks run on GitHub's machines, so outside code never runs
-on our Cloudflare account. To stop a failing pull request from being merged,
+deploying, also on GitHub's hosted machines. To stop a failing pull request from being merged,
 mark the "check" job as required in GitHub: Settings -> Branches -> branch
 protection for `main`.
 

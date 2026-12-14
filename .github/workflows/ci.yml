@@ -12,10 +12,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   check:
-    # Pull requests from branches of this repository run on Ember, like the
-    # deploy. Pull requests from forks run on GitHub's own machines, so a
-    # stranger's code never runs on our Cloudflare account.
-    runs-on: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'ember' || 'ubuntu-latest' }}
+    # Runs on GitHub's own hosted machines, for every pull request.
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7

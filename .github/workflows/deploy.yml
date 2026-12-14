@@ -10,11 +10,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    # Runs on Ember (github.com/wonbyte/ember): our own short-lived runners on
-    # Cloudflare Containers, instead of GitHub's hosted `ubuntu-latest`.
-    # Ember must be deployed and its GitHub App installed on this repository,
-    # otherwise the job waits in the queue and never starts.
-    runs-on: ember
+    # Runs on GitHub's own hosted machines.
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     # The Cloudflare secrets are environment secrets of "production", which
     # only deployments from main may use. A workflow on any other branch

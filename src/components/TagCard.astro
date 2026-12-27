@@ -1,0 +1,15 @@
+---
+interface Props {
+  tag: string
+  count: number
+  url: string
+}
+
+const { tag, count, url } = Astro.props
+const cls = 'flex justify-between gap-2 rounded-xl bg-gray-200 px-5 py-2 shadow-md dark:bg-white/10'
+---
+
+<a href={url} class={cls}>
+  <span class="truncate">{tag}</span>
+  <span class="text-muted">{count}</span>
+</a>

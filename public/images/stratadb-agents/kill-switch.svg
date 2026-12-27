@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="600" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" font-size="22" fill="#ffffff" text-anchor="start" font-weight="700">The kill switch</text>
+  <text x="40" y="70" font-size="14" fill="#abb2bf" text-anchor="start">The suspension goes to the shards first. Only then do you get your answer.</text>
+  <rect x="40" y="130" width="200" height="90" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="140.0" y="170" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">You</text>
+  <text x="140.0" y="196" font-size="14" fill="#abb2bf" text-anchor="middle">suspend shop-agent</text>
+  <rect x="320" y="130" width="200" height="90" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="420.0" y="170" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">Budget</text>
+  <text x="420.0" y="196" font-size="14" fill="#abb2bf" text-anchor="middle">the client&#x27;s gate</text>
+  <rect x="600" y="130" width="200" height="90" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="700.0" y="170" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">Directory</text>
+  <text x="700.0" y="196" font-size="14" fill="#abb2bf" text-anchor="middle">knows every shard</text>
+  <rect x="900" y="100" width="260" height="76" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="1030.0" y="133" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">shard-0</text>
+  <text x="1030.0" y="159" font-size="14" fill="#abb2bf" text-anchor="middle">shop-agent: suspended</text>
+  <rect x="900" y="200" width="260" height="76" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="1030.0" y="233" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">shard-1</text>
+  <text x="1030.0" y="259" font-size="14" fill="#abb2bf" text-anchor="middle">shop-agent: suspended</text>
+  <rect x="900" y="300" width="260" height="76" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="1030.0" y="333" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">shard-7</text>
+  <text x="1030.0" y="359" font-size="14" fill="#abb2bf" text-anchor="middle">shop-agent: suspended</text>
+  <text x="1030" y="292" font-size="18" fill="#abb2bf" text-anchor="middle">...</text>
+  <polyline points="242,175 318,175" fill="none" stroke="#e6732e" stroke-width="2" marker-end="url(#ao)"/>
+  <polyline points="522,175 598,175" fill="none" stroke="#e6732e" stroke-width="2" marker-end="url(#ao)"/>
+  <polyline points="802,165 850,165 850,138 898,138" fill="none" stroke="#e6732e" stroke-width="2" marker-end="url(#ao)"/>
+  <polyline points="802,175 850,175 850,238 898,238" fill="none" stroke="#e6732e" stroke-width="2" marker-end="url(#ao)"/>
+  <polyline points="802,185 840,185 840,338 898,338" fill="none" stroke="#e6732e" stroke-width="2" marker-end="url(#ao)"/>
+  <polyline points="700,222 700,290 140,290 140,222" fill="none" stroke="#98c379" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="420" y="316" font-size="14" fill="#98c379" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">&quot;8 of 8 shards reached, drained: true&quot;</text>
+  <rect x="40" y="420" width="200" height="90" rx="12" fill="#282c34" stroke="#e06c75" stroke-width="2"/>
+  <text x="140.0" y="460" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">shop-agent</text>
+  <text x="140.0" y="486" font-size="14" fill="#abb2bf" text-anchor="middle">PUT /kv/...</text>
+  <rect x="900" y="420" width="260" height="90" rx="12" fill="#282c34" stroke="#e06c75" stroke-width="2"/>
+  <text x="1030.0" y="449" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">403 client_suspended</text>
+  <text x="1030.0" y="475" font-size="14" fill="#abb2bf" text-anchor="middle">checked inside the</text>
+  <text x="1030.0" y="497" font-size="14" fill="#abb2bf" text-anchor="middle">write&#x27;s own transaction</text>
+  <polyline points="242,465 898,465" fill="none" stroke="#e06c75" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="570" y="450" font-size="14" fill="#abb2bf" text-anchor="middle">any key write, through any Worker, however old its cache</text>
+  <text x="600" y="565" font-size="14" fill="#e5b567" text-anchor="middle" font-weight="600">No extra call on a normal write: each shard keeps the list in memory.</text>
+</svg>

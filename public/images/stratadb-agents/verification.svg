@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="600" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" font-size="22" fill="#ffffff" text-anchor="start" font-weight="700">Four ways to be wrong, four ways to find out</text>
+  <text x="40" y="70" font-size="14" fill="#abb2bf" text-anchor="start">Each layer catches what the one before it cannot see.</text>
+  <rect x="40" y="100" width="330" height="86" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="205.0" y="140" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">Tests</text>
+  <text x="205.0" y="166" font-size="14" fill="#abb2bf" text-anchor="middle">2,094, inside workerd</text>
+  <polyline points="372,143 548,143" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="565" y="148" font-size="17" fill="#ffffff" text-anchor="start" font-weight="600">the cases I thought of</text>
+  <rect x="80" y="208" width="330" height="86" rx="12" fill="#282c34" stroke="#56b6c2" stroke-width="2"/>
+  <text x="245.0" y="248" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">Simulation</text>
+  <text x="245.0" y="274" font-size="14" fill="#abb2bf" text-anchor="middle">400 random runs a night</text>
+  <polyline points="412,251 548,251" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="565" y="256" font-size="17" fill="#ffffff" text-anchor="start" font-weight="600">the cases nobody thought of</text>
+  <rect x="120" y="316" width="330" height="86" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="285.0" y="356" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">Model checking</text>
+  <text x="285.0" y="382" font-size="14" fill="#abb2bf" text-anchor="middle">31 spock specs</text>
+  <polyline points="452,359 548,359" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="565" y="364" font-size="17" fill="#ffffff" text-anchor="start" font-weight="600">every order of events, in a small world</text>
+  <rect x="160" y="424" width="330" height="86" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="325.0" y="464" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">Proof</text>
+  <text x="325.0" y="490" font-size="14" fill="#abb2bf" text-anchor="middle">the same specs, by induction</text>
+  <polyline points="492,467 548,467" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="565" y="472" font-size="17" fill="#ffffff" text-anchor="start" font-weight="600">every order of events, however long it runs</text>
+  <text x="565" y="172" font-size="13" fill="#abb2bf" text-anchor="start">runs the real code</text>
+  <text x="565" y="280" font-size="13" fill="#abb2bf" text-anchor="start">runs the real code, breaks everything around it</text>
+  <text x="565" y="388" font-size="13" fill="#abb2bf" text-anchor="start">checks the design, not the code</text>
+  <text x="565" y="496" font-size="13" fill="#abb2bf" text-anchor="start">checks the design, not the code</text>
+  <text x="600" y="565" font-size="14" fill="#e5b567" text-anchor="middle" font-weight="600">semguard sits across all of it: 68 security rules, checked against the source on every pull request.</text>
+</svg>

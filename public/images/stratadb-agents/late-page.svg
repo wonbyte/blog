@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="640" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" font-size="22" fill="#ffffff" text-anchor="start" font-weight="700">The page that arrived too late</text>
+  <text x="40" y="70" font-size="14" fill="#abb2bf" text-anchor="start">Moving one slot while it takes writes. One slow message is enough to lose a write.</text>
+  <rect x="40" y="100" width="330" height="80" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="205.0" y="135" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">Live copy sends a page</text>
+  <text x="205.0" y="161" font-size="14" fill="#abb2bf" text-anchor="middle">tea = 400, on its way to the target</text>
+  <rect x="40" y="210" width="330" height="80" rx="12" fill="#282c34" stroke="#e06c75" stroke-width="2"/>
+  <text x="205.0" y="245" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">The Directory crashes</text>
+  <text x="205.0" y="271" font-size="14" fill="#abb2bf" text-anchor="middle">that message is still in flight</text>
+  <rect x="40" y="320" width="330" height="80" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="205.0" y="355" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">A client writes tea = 450</text>
+  <text x="205.0" y="381" font-size="14" fill="#abb2bf" text-anchor="middle">acknowledged by the source</text>
+  <rect x="40" y="430" width="330" height="80" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="205.0" y="465" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">Restart, freeze, copy the changes</text>
+  <text x="205.0" y="491" font-size="14" fill="#abb2bf" text-anchor="middle">target now holds tea = 450. Correct.</text>
+  <rect x="40" y="540" width="330" height="70" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="205.0" y="570" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">The old page finally lands</text>
+  <text x="205.0" y="596" font-size="14" fill="#abb2bf" text-anchor="middle">tea = 400</text>
+  <polyline points="205,182 205,208" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="205,292 205,318" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="205,402 205,428" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="205,512 205,538" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="450" y="130" width="340" height="350" rx="12" fill="#282c34" stroke="#e06c75" stroke-width="2"/>
+  <text x="620" y="172" font-size="20" fill="#e06c75" text-anchor="middle" font-weight="700">Before fences</text>
+  <text x="620" y="218" font-size="14" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">same move id? fine.</text>
+  <text x="620" y="285" font-size="26" fill="#e06c75" text-anchor="middle" font-weight="700">tea: 450 -&gt; 400</text>
+  <text x="620" y="330" font-size="14" fill="#abb2bf" text-anchor="middle">it is the same move,</text>
+  <text x="620" y="352" font-size="14" fill="#abb2bf" text-anchor="middle">so the target accepts it</text>
+  <text x="620" y="435" font-size="16" fill="#e06c75" text-anchor="middle" font-weight="700">An acknowledged write is gone.</text>
+  <rect x="820" y="130" width="340" height="350" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="990" y="172" font-size="20" fill="#98c379" text-anchor="middle" font-weight="700">With fences</text>
+  <text x="990" y="218" font-size="14" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">fence 3 &lt; fence 4: no</text>
+  <text x="990" y="285" font-size="26" fill="#98c379" text-anchor="middle" font-weight="700">tea: 450</text>
+  <text x="990" y="330" font-size="14" fill="#abb2bf" text-anchor="middle">a shard remembers the highest</text>
+  <text x="990" y="352" font-size="14" fill="#abb2bf" text-anchor="middle">number it has accepted</text>
+  <text x="990" y="435" font-size="16" fill="#98c379" text-anchor="middle" font-weight="700">The late page is refused.</text>
+  <polyline points="372,565 620,565 620,482" fill="none" stroke="#e06c75" stroke-width="2" marker-end="url(#ar)"/>
+  <polyline points="372,585 990,585 990,482" fill="none" stroke="#98c379" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="805" y="620" font-size="14" fill="#e5b567" text-anchor="middle" font-weight="600">Every step of a move takes a new number. Late calls carry an old one.</text>
+</svg>

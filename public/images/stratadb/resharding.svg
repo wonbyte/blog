@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="630" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" fill="#ffffff" font-size="22" font-weight="700">Online resharding: 4 shards to 8 without a pause</text>
+  <text x="40" y="70" fill="#abb2bf" font-size="14">Slots move one at a time through a state machine that the Directory persists before acting on.</text>
+  <defs><pattern id="v1a" x="60" y="120" width="52" height="13" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="11" height="11" rx="2" fill="#6cb8e6" fill-opacity="0.45"/><rect x="14" y="1" width="11" height="11" rx="2" fill="#98c379" fill-opacity="0.45"/><rect x="27" y="1" width="11" height="11" rx="2" fill="#e5b567" fill-opacity="0.45"/><rect x="40" y="1" width="11" height="11" rx="2" fill="#c678dd" fill-opacity="0.45"/></pattern><pattern id="v1b" x="380" y="120" width="52" height="13" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="11" height="11" rx="2" fill="#6cb8e6" fill-opacity="0.45"/><rect x="14" y="1" width="11" height="11" rx="2" fill="#98c379" fill-opacity="0.45"/><rect x="27" y="1" width="11" height="11" rx="2" fill="#e5b567" fill-opacity="0.45"/><rect x="40" y="1" width="11" height="11" rx="2" fill="#c678dd" fill-opacity="0.45"/></pattern><pattern id="v2" x="380" y="120" width="52" height="13" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="11" height="11" rx="2" fill="#56b6c2" fill-opacity="0.95"/><rect x="14" y="1" width="11" height="11" rx="2" fill="#e6732e" fill-opacity="0.95"/><rect x="27" y="1" width="11" height="11" rx="2" fill="#e06c75" fill-opacity="0.95"/><rect x="40" y="1" width="11" height="11" rx="2" fill="#d19a66" fill-opacity="0.95"/></pattern></defs>
+  <rect x="60" y="120" width="208" height="208" fill="url(#v1a)"/>
+  <text x="164" y="345" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">4 shards, map v1</text>
+  <polyline points="290,225 360,225" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="325" y="212" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">rebalance 8</text>
+  <rect x="380" y="120" width="208" height="104" fill="url(#v1b)"/>
+  <rect x="380" y="224" width="208" height="104" fill="url(#v2)"/>
+  <text x="484" y="345" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">8 shards, map v129</text>
+  <text x="320" y="380" font-size="14" fill="#abb2bf" text-anchor="middle">Bright slots moved: exactly 128, the minimum. Each old shard keeps</text>
+  <text x="320" y="402" font-size="14" fill="#abb2bf" text-anchor="middle">its lower half and hands its upper half to one new shard, one slot at a time.</text>
+  <text x="640" y="120" font-size="18" fill="#ffffff" text-anchor="start" font-weight="700">One slot move</text>
+  <rect x="880" y="140" width="200" height="250" fill="#e06c75" fill-opacity="0.07"/>
+  <text x="640" y="175" font-size="14" fill="#e5b567" text-anchor="start" font-weight="700">Directory</text>
+  <line x1="760" y1="170" x2="1160" y2="170" stroke="#3e4451" stroke-width="2"/>
+  <text x="640" y="265" font-size="14" fill="#6cb8e6" text-anchor="start" font-weight="700">source shard</text>
+  <line x1="760" y1="260" x2="1160" y2="260" stroke="#3e4451" stroke-width="2"/>
+  <text x="640" y="355" font-size="14" fill="#98c379" text-anchor="start" font-weight="700">target shard</text>
+  <line x1="760" y1="350" x2="1160" y2="350" stroke="#3e4451" stroke-width="2"/>
+  <rect x="760" y="157" width="110" height="26" rx="13" fill="#1b1e24" stroke="#e5b567" stroke-width="1.5"/>
+  <text x="815" y="175" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">persist move</text>
+  <rect x="935" y="157" width="140" height="26" rx="13" fill="#1b1e24" stroke="#e5b567" stroke-width="1.5"/>
+  <text x="1005" y="175" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">commit map v+1</text>
+  <rect x="760" y="245" width="120" height="30" rx="6" fill="#1b1e24"/>
+  <rect x="760" y="245" width="120" height="30" rx="6" fill="#6cb8e6" fill-opacity="0.2" stroke="#6cb8e6"/>
+  <text x="820" y="265" font-size="14" fill="#6cb8e6" text-anchor="middle" font-weight="600">owned</text>
+  <rect x="880" y="245" width="200" height="30" rx="6" fill="#1b1e24"/>
+  <rect x="880" y="245" width="200" height="30" rx="6" fill="#e06c75" fill-opacity="0.25" stroke="#e06c75"/>
+  <text x="980" y="265" font-size="13" fill="#e06c75" text-anchor="middle" font-weight="600">exporting (frozen)</text>
+  <rect x="1080" y="245" width="80" height="30" rx="6" fill="#282c34" stroke="#3e4451"/>
+  <text x="1120" y="265" font-size="12" fill="#abb2bf" text-anchor="middle" font-weight="600">released</text>
+  <rect x="880" y="335" width="200" height="30" rx="6" fill="#1b1e24"/>
+  <rect x="880" y="335" width="200" height="30" rx="6" fill="#98c379" fill-opacity="0.15" stroke="#98c379" stroke-dasharray="5 4"/>
+  <text x="980" y="355" font-size="13" fill="#98c379" text-anchor="middle" font-weight="600">importing (pages)</text>
+  <rect x="1080" y="335" width="80" height="30" rx="6" fill="#1b1e24"/>
+  <rect x="1080" y="335" width="80" height="30" rx="6" fill="#98c379" fill-opacity="0.35" stroke="#98c379"/>
+  <text x="1120" y="355" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">owned</text>
+  <text x="980" y="410" font-size="13" fill="#e06c75" text-anchor="middle" font-weight="600">frozen for the whole copy</text>
+  <text x="900" y="450" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600">The source stops serving before the target starts.</text>
+  <text x="900" y="474" font-size="14" fill="#abb2bf" text-anchor="middle">A key is never writable on two shards, not even for a millisecond.</text>
+  <text x="900" y="498" font-size="14" fill="#abb2bf" text-anchor="middle">Requests that hit the frozen slot wait briefly, then get 503 + Retry-After.</text>
+  <text x="600" y="570" font-size="15" fill="#e5b567" text-anchor="middle" font-weight="600">Every step is written down before it is done, and every step is safe to repeat.</text>
+  <text x="600" y="594" font-size="14" fill="#abb2bf" text-anchor="middle">Kill the Directory mid-move and its alarm picks the move back up from the last durable step.</text>
+</svg>

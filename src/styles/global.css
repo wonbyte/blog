@@ -1,0 +1,251 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #56b6c2;
+  --color-surface-dark: #1f1f1f;
+  --color-surface-light: #fcfcfc;
+  --color-text-light: #1f1f1f;
+  --color-text-dark: #ffffff;
+  --color-muted: #525252;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  overflow-x: hidden;
+  font-size: 16px;
+
+  @media (max-width: 1300px) {
+    font-size: 15px;
+  }
+}
+
+::selection {
+  background-color: #e6732e40;
+  color: inherit;
+}
+
+body {
+  font-family: 'Noto Sans', 'Noto Sans SC', Consolas, system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: 1px;
+  line-height: 24px;
+}
+
+main,
+nav,
+.index-list {
+  width: 65%;
+  margin: auto;
+  max-width: 1220px;
+
+  @media (max-width: 1500px) {
+    width: 73%;
+  }
+  @media (max-width: 1100px) {
+    width: 85%;
+  }
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}
+
+main {
+  min-height: calc(100dvh - 100px);
+  padding: 0 0.625rem;
+
+  @media (min-width: 1500px) {
+    min-height: calc(100dvh - 120px);
+  }
+}
+
+@media (any-hover: hover) {
+  a:hover {
+    color: #e6732e;
+  }
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin-top: 1.8rem;
+  margin-bottom: 0.8rem;
+  font-weight: bold;
+}
+
+.prose h2 {
+  font-size: 1.4rem;
+}
+.prose h3 {
+  font-size: 1.3rem;
+  color: #6cb8e6;
+}
+.prose h4 {
+  font-size: 1.2rem;
+  color: #e5b567;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose li,
+.prose img {
+  margin: 0.8rem 0;
+}
+
+.prose ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.85rem;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.prose code:not(pre code) {
+  padding: 0 0.4rem;
+  margin: 0 0.2rem;
+  border-radius: 0.3rem;
+  background-color: #374151;
+  color: white;
+  font-size: 0.9em;
+  font-family: 'Fira Code', Consolas, monospace;
+}
+
+.dark .prose code:not(pre code) {
+  background-color: #282c34;
+}
+
+.prose pre {
+  border-radius: 0.3rem;
+  padding: 2rem 1rem 1rem;
+  max-height: 50rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+
+  @media (max-width: 768px) {
+    /* No inner scroll box on phones: one scroll (the page) is easier. */
+    max-height: none;
+    padding: 2.1rem 0.85rem 0.9rem;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    letter-spacing: 0;
+  }
+}
+
+/* On phones, wrap long lines in real code (json, bash, ts...) so nothing is
+   cut off at the right edge. Plain-text blocks keep their exact layout,
+   because some of them are ASCII diagrams. */
+@media (max-width: 768px) {
+  .prose pre:not([data-language='plaintext']) code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Indent the wrapped part of a long line, so a continuation never looks
+     like a new line of code. */
+  .prose pre:not([data-language='plaintext']) .line {
+    display: inline-block;
+    max-width: 100%;
+    padding-left: 6ch;
+    text-indent: -6ch;
+  }
+}
+
+.prose blockquote {
+  border-left: 0.25em solid #9e9e9e;
+  border-radius: 0.3rem;
+  background-color: #dddddd;
+  padding: 0.625rem;
+  margin: 1rem 0;
+}
+
+.dark .prose blockquote {
+  background-color: #2a2a2a;
+  border-left-color: #6d6d6d;
+}
+
+.prose hr {
+  border-top: 0.2rem dotted #9e9e9e;
+  margin: 1.5rem auto 1rem;
+  width: 30%;
+}
+
+.prose img {
+  width: 100%;
+  border-radius: 5px;
+}
+
+/* Tables: a normal table on wide screens. On a phone each row becomes a
+   small stacked block (first cell bold, second beside it, the rest below),
+   so nothing is squeezed into narrow columns or hidden off-screen. */
+.prose table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9em;
+}
+
+.prose th,
+.prose td {
+  padding: 0.45rem 0.8rem 0.45rem 0;
+  border-bottom: 1px solid #9e9e9e55;
+  text-align: left;
+  vertical-align: top;
+}
+
+@media (max-width: 768px) {
+  .prose table,
+  .prose tbody,
+  .prose tr {
+    display: block;
+  }
+
+  .prose thead {
+    display: none;
+  }
+
+  .prose tr {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #9e9e9e55;
+  }
+
+  .prose td {
+    display: block;
+    padding: 0.1rem 0;
+    border: none;
+  }
+
+  .prose td:first-child {
+    display: inline;
+    font-weight: 700;
+  }
+
+  .prose td:nth-child(2) {
+    display: inline;
+    opacity: 0.75;
+  }
+
+  .prose td:nth-child(2)::before {
+    content: ' · ';
+  }
+}
+
+/* Diagrams: on a phone, keep SVG diagrams wide enough to read and let the
+   reader scroll them sideways. Tapping still opens the full image. */
+@media (max-width: 768px) {
+  .prose p:has(> a > img[src$='.svg']) {
+    overflow-x: auto;
+  }
+
+  .prose a > img[src$='.svg'] {
+    width: auto;
+    min-width: 760px;
+    max-width: none;
+  }
+}

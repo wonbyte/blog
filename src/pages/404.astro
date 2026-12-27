@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+---
+
+<BaseLayout title="404 -- Not Found">
+  <main
+    class="flex min-h-[100dvh] flex-col items-center justify-center text-center"
+    data-pagefind-ignore
+  >
+    <div class="text-6xl mb-4">🍪</div>
+    <h1 class="text-4xl font-bold mb-2">404</h1>
+    <p class="text-muted mb-8">Looks like someone took a byte out of this page.</p>
+    <a href="/" class="text-primary underline underline-offset-4">
+      Back to safety
+    </a>
+  </main>
+</BaseLayout>

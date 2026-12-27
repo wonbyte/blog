@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="640" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" fill="#ffffff" font-size="22" font-weight="700">Keys hash to slots, slots belong to shards</text>
+  <text x="40" y="70" fill="#abb2bf" font-size="14">Hash tags in {braces} pin related keys to one slot, so they can share a transaction.</text>
+  <rect x="40" y="130" width="260" height="56" rx="12" fill="#282c34" stroke="#3e4451" stroke-width="2"/>
+  <text x="170" y="164" font-size="16" fill="#56b6c2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{order:42}:header</text>
+  <rect x="40" y="200" width="260" height="56" rx="12" fill="#282c34" stroke="#3e4451" stroke-width="2"/>
+  <text x="170" y="234" font-size="16" fill="#56b6c2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{order:42}:lines</text>
+  <rect x="40" y="330" width="260" height="56" rx="12" fill="#282c34" stroke="#3e4451" stroke-width="2"/>
+  <text x="170" y="364" font-size="16" fill="#56b6c2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">user:7</text>
+  <text x="170" y="285" font-size="13" fill="#e5b567" text-anchor="middle" font-weight="600">same {tag}, same slot</text>
+  <rect x="360" y="165" width="200" height="70" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="460" y="195" font-size="14" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">FNV-1a(&quot;order:42&quot;)</text>
+  <text x="460" y="218" font-size="14" fill="#e5b567" text-anchor="middle" font-weight="600">fold, mod 256 = 236</text>
+  <rect x="360" y="323" width="200" height="70" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="460" y="353" font-size="14" fill="#ffffff" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">FNV-1a(&quot;user:7&quot;)</text>
+  <text x="460" y="376" font-size="14" fill="#e5b567" text-anchor="middle" font-weight="600">fold, mod 256 = 39</text>
+  <polyline points="302,158 330,158 330,192 358,192" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="302,228 330,228 330,208 358,208" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="302,358 358,358" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <defs><pattern id="stripes" x="640" y="110" width="104" height="26" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="20" height="20" rx="4" fill="#6cb8e6" fill-opacity="0.28" stroke="#6cb8e6" stroke-width="1"/><rect x="27" y="1" width="20" height="20" rx="4" fill="#98c379" fill-opacity="0.28" stroke="#98c379" stroke-width="1"/><rect x="53" y="1" width="20" height="20" rx="4" fill="#e5b567" fill-opacity="0.28" stroke="#e5b567" stroke-width="1"/><rect x="79" y="1" width="20" height="20" rx="4" fill="#c678dd" fill-opacity="0.28" stroke="#c678dd" stroke-width="1"/></pattern></defs>
+  <rect x="640" y="110" width="416" height="416" fill="url(#stripes)"/>
+  <rect x="822" y="162" width="22" height="22" rx="4" fill="#c678dd" stroke="#ffffff" stroke-width="2"/>
+  <rect x="952" y="474" width="22" height="22" rx="4" fill="#6cb8e6" stroke="#ffffff" stroke-width="2"/>
+  <text x="833" y="178" font-size="11" fill="#1b1e24" text-anchor="middle" font-weight="700">39</text>
+  <text x="963" y="490" font-size="10" fill="#1b1e24" text-anchor="middle" font-weight="700">236</text>
+  <polyline points="562,200 600,200 600,485 950,485 950,486" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="594" y="503" font-size="13" fill="#e5b567" text-anchor="end" font-weight="600">slot 236</text>
+  <polyline points="562,358 620,358 620,173 818,173" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="614" y="166" font-size="13" fill="#e5b567" text-anchor="end" font-weight="600">slot 39</text>
+  <text x="846" y="552" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600">256 slots, shard map v1: dealt out in turn, 64 per shard</text>
+  <rect x="640" y="570" width="14" height="14" rx="3" fill="#6cb8e6"/>
+  <text x="662" y="582" font-size="13" fill="#abb2bf" text-anchor="start">shard-0</text>
+  <rect x="744" y="570" width="14" height="14" rx="3" fill="#98c379"/>
+  <text x="766" y="582" font-size="13" fill="#abb2bf" text-anchor="start">shard-1</text>
+  <rect x="848" y="570" width="14" height="14" rx="3" fill="#e5b567"/>
+  <text x="870" y="582" font-size="13" fill="#abb2bf" text-anchor="start">shard-2</text>
+  <rect x="952" y="570" width="14" height="14" rx="3" fill="#c678dd"/>
+  <text x="974" y="582" font-size="13" fill="#abb2bf" text-anchor="start">shard-3</text>
+  <text x="170" y="470" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">Keys never move between slots.</text>
+  <text x="170" y="495" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="600">Slots move between shards.</text>
+  <text x="170" y="530" font-size="14" fill="#abb2bf" text-anchor="middle">That one rule is what makes</text>
+  <text x="170" y="552" font-size="14" fill="#abb2bf" text-anchor="middle">resharding a list of small,</text>
+  <text x="170" y="574" font-size="14" fill="#abb2bf" text-anchor="middle">checkable moves.</text>
+</svg>

@@ -1,0 +1,30 @@
+---
+import NavHeader from '../../components/NavHeader.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import TagCard from '../../components/TagCard.astro'
+import { getAllPosts } from '../../utils/posts'
+
+const allPosts = await getAllPosts()
+
+const tagCounts = allPosts
+  .flatMap((post) => post.data.tags)
+  .reduce((acc, tag) => {
+    acc.set(tag, (acc.get(tag) || 0) + 1)
+    return acc
+  }, new Map<string, number>())
+
+const tags = [...tagCounts.entries()]
+  .sort((a, b) => b[1] - a[1])
+  .map(([tag, count]) => ({ tag, count, url: '/tags/' + tag }))
+---
+
+<BaseLayout title="Tags">
+  <NavHeader />
+  <main data-pagefind-ignore>
+    <section class="grid grid-cols-3 gap-4 px-2 pb-8 pt-2 max-[768px]:grid-cols-2 min-[1500px]:grid-cols-4">
+      {tags.map(({ tag, count, url }) => (
+        <TagCard tag={tag} count={count} url={url} />
+      ))}
+    </section>
+  </main>
+</BaseLayout>

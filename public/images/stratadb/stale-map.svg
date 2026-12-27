@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="640" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" fill="#ffffff" font-size="22" font-weight="700">A stale routing hint costs a retry, not a wrong answer</text>
+  <text x="40" y="70" fill="#abb2bf" font-size="14">KV is fast everywhere but eventually consistent, so it is only ever treated as a hint.</text>
+  <rect x="45" y="100" width="190" height="50" rx="12" fill="#282c34" stroke="#56b6c2" stroke-width="2"/>
+  <text x="140" y="131" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">Worker</text>
+  <line x1="140" y1="152" x2="140" y2="560" stroke="#3e4451" stroke-width="2" stroke-dasharray="4 6"/>
+  <rect x="265" y="100" width="190" height="50" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="360" y="131" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">Workers KV</text>
+  <line x1="360" y1="152" x2="360" y2="560" stroke="#3e4451" stroke-width="2" stroke-dasharray="4 6"/>
+  <rect x="485" y="100" width="190" height="50" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="580" y="131" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">shard-3 (old owner)</text>
+  <line x1="580" y1="152" x2="580" y2="560" stroke="#3e4451" stroke-width="2" stroke-dasharray="4 6"/>
+  <rect x="705" y="100" width="190" height="50" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="800" y="131" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">Directory</text>
+  <line x1="800" y1="152" x2="800" y2="560" stroke="#3e4451" stroke-width="2" stroke-dasharray="4 6"/>
+  <rect x="935" y="100" width="190" height="50" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="1030" y="131" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">shard-7 (new owner)</text>
+  <line x1="1030" y1="152" x2="1030" y2="560" stroke="#3e4451" stroke-width="2" stroke-dasharray="4 6"/>
+  <polyline points="140,190 352,190" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="250.0" y="181" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">read cached map: v11</text>
+  <polyline points="140,240 572,240" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="360.0" y="231" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">get(&quot;user:7&quot;), slot 39, map v11</text>
+  <polyline points="580,290 148,290" fill="none" stroke="#e06c75" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+  <text x="360.0" y="281" font-size="13" fill="#e06c75" text-anchor="middle" font-weight="600">stale_map: I do not own slot 39 any more</text>
+  <polyline points="140,345 792,345" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="470.0" y="336" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">authoritative map, please</text>
+  <polyline points="800,395 148,395" fill="none" stroke="#98c379" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+  <text x="470.0" y="386" font-size="13" fill="#98c379" text-anchor="middle" font-weight="600">map v12: slot 39 is on shard-7</text>
+  <polyline points="140,450 1022,450" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <text x="585.0" y="441" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="600">get(&quot;user:7&quot;), slot 39, map v12</text>
+  <polyline points="1030,505 148,505" fill="none" stroke="#98c379" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ag)"/>
+  <text x="585.0" y="496" font-size="13" fill="#98c379" text-anchor="middle" font-weight="600">value, version, snapshot</text>
+  <text x="600" y="600" font-size="14" fill="#e5b567" text-anchor="middle" font-weight="600">Worst case for a stale hint: one extra round trip. Never a wrong answer, because shards enforce ownership.</text>
+</svg>

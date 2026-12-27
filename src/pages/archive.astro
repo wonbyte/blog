@@ -1,0 +1,42 @@
+---
+import NavHeader from '../components/NavHeader.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import PostItem from '../components/PostItem.astro'
+import { getAllPosts } from '../utils/posts'
+import { getReadingTime } from '../utils/reading-time'
+import { formatDate, getYear } from '../utils/date'
+
+const allPosts = await getAllPosts()
+
+const postsByYear = new Map<
+  string,
+  Array<{ title: string; url: string; date: string; readingTime: string }>
+>()
+for (const post of allPosts) {
+  const year = getYear(post.data.date)
+  const entry = {
+    title: post.data.title,
+    url: '/posts/' + post.id,
+    date: formatDate(post.data.date),
+    readingTime: getReadingTime(post.body || ''),
+  }
+  if (!postsByYear.has(year)) postsByYear.set(year, [])
+  postsByYear.get(year)!.push(entry)
+}
+
+const years = [...postsByYear.entries()]
+---
+
+<BaseLayout title="Archive">
+  <NavHeader />
+  <main class="pb-16" data-pagefind-ignore>
+    {years.map(([year, posts]) => (
+      <section class="mb-8">
+        <h2 class="mb-4 text-lg font-bold px-2">{year}</h2>
+        {posts.map(({ title, url, date, readingTime }) => (
+          <PostItem title={title} url={url} date={date} readingTime={readingTime} />
+        ))}
+      </section>
+    ))}
+  </main>
+</BaseLayout>

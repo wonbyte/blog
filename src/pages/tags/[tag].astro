@@ -1,0 +1,41 @@
+---
+import NavHeader from '../../components/NavHeader.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import PostItem from '../../components/PostItem.astro'
+import { getAllPosts } from '../../utils/posts'
+import { getReadingTime } from '../../utils/reading-time'
+import { formatDate } from '../../utils/date'
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts()
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags))]
+
+  return tags.map((tag) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts
+        .filter((post) => post.data.tags.includes(tag))
+        .map((post) => ({
+          title: post.data.title,
+          url: '/posts/' + post.id,
+          date: formatDate(post.data.date),
+          readingTime: getReadingTime(post.body || ''),
+        })),
+    },
+  }))
+}
+
+const { tag, posts } = Astro.props
+const title = '#' + tag
+---
+
+<BaseLayout title={title}>
+  <NavHeader />
+  <main class="pb-16" data-pagefind-ignore>
+    <h1 class="mb-6 text-xl font-bold px-2">{title}</h1>
+    {posts.map(({ title, url, date, readingTime }) => (
+      <PostItem title={title} url={url} date={date} readingTime={readingTime} />
+    ))}
+  </main>
+</BaseLayout>

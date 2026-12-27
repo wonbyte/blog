@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#abb2bf"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#98c379"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e06c75"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e6732e"/></marker>
+  </defs>
+  <rect width="1200" height="560" rx="18" fill="#1b1e24"/>
+  <text x="40" y="46" font-size="22" fill="#ffffff" text-anchor="start" font-weight="700">An agent changes a price</text>
+  <text x="40" y="70" font-size="14" fill="#abb2bf" text-anchor="start">It works on a private branch. You see a diff. Nothing is live until you say so.</text>
+  <rect x="40" y="110" width="235" height="140" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="157.5" y="154" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">1. Branch</text>
+  <text x="157.5" y="180" font-size="14" fill="#abb2bf" text-anchor="middle">copy-on-write view of</text>
+  <text x="157.5" y="202" font-size="14" fill="#abb2bf" text-anchor="middle">{shop}:price:</text>
+  <text x="157.5" y="224" font-size="14" fill="#abb2bf" text-anchor="middle">nothing is copied yet</text>
+  <rect x="335" y="110" width="235" height="140" rx="12" fill="#282c34" stroke="#6cb8e6" stroke-width="2"/>
+  <text x="452.5" y="154" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">2. Write</text>
+  <text x="452.5" y="180" font-size="14" fill="#abb2bf" text-anchor="middle">tea = 450 on the branch</text>
+  <text x="452.5" y="202" font-size="14" fill="#abb2bf" text-anchor="middle">the branch reads 450</text>
+  <text x="452.5" y="224" font-size="14" fill="#abb2bf" text-anchor="middle">everyone else reads 400</text>
+  <rect x="630" y="110" width="235" height="140" rx="12" fill="#282c34" stroke="#e5b567" stroke-width="2"/>
+  <text x="747.5" y="154" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">3. Propose</text>
+  <text x="747.5" y="180" font-size="14" fill="#abb2bf" text-anchor="middle">the branch becomes</text>
+  <text x="747.5" y="202" font-size="14" fill="#abb2bf" text-anchor="middle">a change set with a diff</text>
+  <text x="747.5" y="224" font-size="14" fill="#abb2bf" text-anchor="middle">tea: 400 -&gt; 450</text>
+  <rect x="925" y="110" width="235" height="140" rx="12" fill="#282c34" stroke="#e6732e" stroke-width="2"/>
+  <text x="1042.5" y="154" font-size="19" fill="#ffffff" text-anchor="middle" font-weight="700">4. You decide</text>
+  <text x="1042.5" y="180" font-size="14" fill="#abb2bf" text-anchor="middle">approve, reject,</text>
+  <text x="1042.5" y="202" font-size="14" fill="#abb2bf" text-anchor="middle">or let it expire</text>
+  <text x="1042.5" y="224" font-size="14" fill="#abb2bf" text-anchor="middle">(24 hours by default)</text>
+  <polyline points="277,180 333,180" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="572,180 628,180" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <polyline points="867,180 923,180" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="40" y="320" width="235" height="90" rx="12" fill="#282c34" stroke="#abb2bf" stroke-width="2"/>
+  <text x="157.5" y="360" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">tea, version 1</text>
+  <text x="157.5" y="386" font-size="14" fill="#abb2bf" text-anchor="middle">live value: 400</text>
+  <rect x="925" y="320" width="235" height="90" rx="12" fill="#282c34" stroke="#98c379" stroke-width="2"/>
+  <text x="1042.5" y="360" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700">tea, version 2</text>
+  <text x="1042.5" y="386" font-size="14" fill="#abb2bf" text-anchor="middle">live value: 450</text>
+  <polyline points="277,365 923,365" fill="none" stroke="#abb2bf" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 5"/>
+  <text x="600" y="350" font-size="14" fill="#abb2bf" text-anchor="middle">the live key does not change while the agent works</text>
+  <polyline points="1042,252 1042,318" fill="none" stroke="#98c379" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="1056" y="290" font-size="14" fill="#98c379" text-anchor="start" font-weight="600">approve</text>
+  <rect x="335" y="430" width="530" height="80" rx="12" fill="#282c34" stroke="#e06c75" stroke-width="2"/>
+  <text x="600.0" y="465" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">Someone else wrote tea in the meantime?</text>
+  <text x="600.0" y="491" font-size="14" fill="#abb2bf" text-anchor="middle">version is not 1 any more: conflicted, nothing is written</text>
+</svg>
